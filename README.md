@@ -1,24 +1,24 @@
-Webhook Notification System (BullMQ + Redis + MongoDB)
+## Webhook Notification System (BullMQ + Redis + MongoDB)
 
 A backend Webhook Notification System built with Node.js, BullMQ, Redis, and MongoDB, designed to receive events asynchronously, ensure idempotent processing, and maintain event logs.
 
 This system uses queue-based processing to handle high loads, retries, and failures efficiently while providing a robust API for third-party integrations.
 
-Features
+**Features**
 
-Asynchronous event processing using BullMQ queues
+> Asynchronous event processing using BullMQ queues
 
-Idempotency via idempotency-key header to prevent duplicate processing
+> Idempotency via idempotency-key header to prevent duplicate processing
 
-Retries and backoff with maximum attempts tracking
+> Retries and backoff with maximum attempts tracking
 
-Event logging to monitor successes and failures
+> Event logging to monitor successes and failures
 
-Status tracking: received → processing → processed | failed
+> Status tracking: received → processing → processed | failed
 
-Provider-agnostic design (can integrate with other systems like SMS, Email, etc.)
+> Provider-agnostic design (can integrate with other systems like SMS, Email, etc.)
 
-Tech Stack
+**Tech Stack**
 
 Node.js (ES Modules)
 
@@ -30,10 +30,10 @@ BullMQ
 
 Redis (Redis Cloud / Local)
 
-System Architecture
-Components
+## System Architecture
+**Components**
 
-API Server
+**API Server**
 
 Receives webhook events via POST requests
 
@@ -41,13 +41,13 @@ Persists events in events and webhookEvents collections
 
 Enqueues jobs into the processEvents BullMQ queue
 
-Redis
+**Redis**
 
 Message broker for BullMQ
 
 Handles job retries, backoff, and concurrency
 
-Worker
+**Worker**
 
 Picks jobs from the queue
 
@@ -57,27 +57,28 @@ Processes the event and updates status (processed / failed)
 
 Logs results in eventLogs
 
-Event Logs
+**Event Logs**
 
 Tracks attempt number, status, latency, and errors
 
 Helps monitor system health and failures
 
-Idempotency
+**Idempotency**
 
 Each request must include idempotency-key in headers
 
 Prevents duplicate event creation and processing
 
-API Usage
-Endpoint
+## API Usage
+**Endpoint**
 POST /api/v1/webhook
 
-Request Headers
+**Request Headers**
 Header	Required	Description
 Content-Type	Yes	application/json
 idempotency-key	Yes	Unique key to prevent duplicate events
-Request Body
+
+**Request Body**
 {
   "eventType": "user_signup",
   "source": "webapp",
@@ -87,7 +88,7 @@ Request Body
   }
 }
 
-Successful Response (New Event)
+**Successful Response (New Event)**
 {
   "success": true,
   "message": "Webhook event received successfully",
@@ -97,7 +98,7 @@ Successful Response (New Event)
   }
 }
 
-Successful Response (Duplicate Event)
+**Successful Response (Duplicate Event)**
 {
   "success": true,
   "message": "Webhook event already received",
@@ -107,19 +108,19 @@ Successful Response (Duplicate Event)
   }
 }
 
-Validation Error
+**Validation Error**
 {
   "success": false,
   "message": "Missing fields required!"
 }
 
-Missing Idempotency Key
+**Missing Idempotency Key**
 {
   "success": false,
   "message": "Idempotency-key header is required!"
 }
 
-Event Lifecycle
+**Event Lifecycle**
 
 Event is received and stored in MongoDB
 
@@ -133,28 +134,28 @@ If job fails → retries are attempted → if max attempts exceeded → status f
 
 All attempts are recorded in eventLogs
 
-Environment Variables
+## Environment Variables
 PORT=5000
 MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/webhooks
 REDIS_URL=redis://:<password>@hostname:6379
 
-Running the Project
+## Running the Project
 
-Install dependencies:
+**Install dependencies:**
 
 npm install
 
 
-Start API server:
+**Start API server:**
 
 npm run dev
 
 
-Start worker (separate terminal):
+**Start worker (separate terminal):**
 
 node src/api/worker/webhookWorker.js
 
-Future Improvements
+## Future Improvements
 
 Add dead-letter queue for permanently failed jobs
 
@@ -166,7 +167,7 @@ Add health checks for API and workers
 
 Dashboard for real-time job monitoring
 
-Author
+**Author**
 
 Brian Oduor
 Backend Engineer | Webhook System Architecture
